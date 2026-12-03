@@ -43,11 +43,11 @@ fi
 
 # Ensure the submodules have been initialized.
 
-if [[ ! -d "${DIR_ROOT}/ccpp-physics/physics" ]]; then
-  cd "${DIR_ROOT}"
-  git submodule init
-  git submodule update
-fi
+#if [[ ! -d "${DIR_ROOT}/ccpp-physics/physics" ]]; then
+#  cd "${DIR_ROOT}"
+#  git submodule init
+#  git submodule update
+#fi
 
 # Collect BUILD Options
 CMAKE_FLAGS+=" -DCMAKE_BUILD_TYPE=${BUILD_TYPE:-Release}"

@@ -7,3 +7,33 @@
 + [[ 0 -gt 0 ]]
 + SCRIPT_LOGGER=rtsh.log
 + exec
++ [[ 0 -gt 0 ]]
++ SCRIPT_LOGGER=rtsh.log
++ exec
++ [[ 0 -gt 0 ]]
++ SCRIPT_LOGGER=rtsh.log
++ exec
++ [[ 0 -gt 0 ]]
++ SCRIPT_LOGGER=rtsh.log
++ exec
++ [[ 0 -gt 0 ]]
++ SCRIPT_LOGGER=rtsh.log
++ exec
++ [[ 0 -gt 0 ]]
++ SCRIPT_LOGGER=rtsh.log
++ exec
++ [[ 0 -gt 0 ]]
++ SCRIPT_LOGGER=rtsh.log
++ exec
++ [[ 0 -gt 0 ]]
++ SCRIPT_LOGGER=rtsh.log
++ exec
++ [[ 0 -gt 0 ]]
++ SCRIPT_LOGGER=rtsh.log
++ exec
++ [[ 0 -gt 0 ]]
++ SCRIPT_LOGGER=rtsh.log
++ exec
++ [[ 0 -gt 0 ]]
++ SCRIPT_LOGGER=rtsh.log
++ exec
