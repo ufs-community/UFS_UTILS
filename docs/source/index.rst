@@ -11,3 +11,4 @@ UFS_UTILS Documentation
    :maxdepth: 3
 
    ufs_utils
+   testing
