@@ -37,7 +37,7 @@ target_link_libraries(
   global_cycle_lib
   PUBLIC
   w3emc::w3emc_d
-  bacio::bacio_4
+  bacio::bacio
   ip::ip_d
   MPI::MPI_Fortran
   NetCDF::NetCDF_Fortran
