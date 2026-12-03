@@ -31,7 +31,7 @@ case ${MACHINE_ID,,} in
         ;;
     ursa)
         #WORK_DIR="/scratch4/NCEPDEV/stmp/${LOGNAME}/ufs_utils"
-        WORK_DIR="/scratch4/NAGAPE/epic/David.Burrows/ufs_utils/dec3/UFS_UTILS/reg_tests/rundir"
+        WORK_DIR="/scratch4/NAGAPE/epic/David.Burrows/ufs_utils/dec3_merge_ufs-utils_branches/UFS_UTILS/reg_tests"
         HOMEreg="/scratch3/NCEPDEV/nems/role.ufsutils/ufs_utils/reg_tests"
         PROJECT_CODE="nems"
         QUEUE="batch"
@@ -85,12 +85,12 @@ UPDATE_BASELINE="FALSE"
 ######
 
 ### REPO INFO ###
-REPO_BRANCH="testllvm"
-REPO_LOC="https://github.com/DavidBurrows-NCO/UFS_UTILS.git"
+#REPO_BRANCH="testllvm"
+#REPO_LOC="https://github.com/DavidBurrows-NCO/UFS_UTILS.git"
 #REPO_LOC="git@github.com:ufs-community/UFS_UTILS.git"
 ######
-REPO_BRANCH="feature/ss2.1.1_upgrade"
-REPO_LOC="git@github.com:DavidBurrows-NCO/UFS_UTILS.git"
+REPO_BRANCH="feature/ss2.1.1_ip"
+REPO_LOC="https://github.com/DavidBurrows-NCO/UFS_UTILS.git"
 
 # Shouldn't need to edit below here #
 
