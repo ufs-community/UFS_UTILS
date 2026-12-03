@@ -11,7 +11,7 @@ set(lib_src
 set(exe_src  regridStates.F90)
 
 # coppied from global_cycle 
-if(CMAKE_Fortran_COMPILER_ID MATCHES "^(Intel|oneapi)$")
+if(CMAKE_Fortran_COMPILER_ID MATCHES "^(Intel|OneAPI)$")
   set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -r8")
 elseif(CMAKE_Fortran_COMPILER_ID MATCHES "^(GNU)$")
   set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -fdefault-real-8 -ffree-line-length-0")
