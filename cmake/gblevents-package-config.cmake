@@ -7,6 +7,7 @@ include(CMakeFindDependencyMacro)
 find_dependency(nemsio CONFIG)
 find_dependency(sigio CONFIG)
 find_dependency(NetCDF COMPONENTS Fortran)
+find_dependency(ip CONFIG)
 
 get_target_property(gblevents_BUILD_TYPES gblevents::gblevents IMPORTED_CONFIGURATIONS)
 
