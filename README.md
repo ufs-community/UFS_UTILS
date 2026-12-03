@@ -85,6 +85,9 @@ should choose "emc") and `$machine` is the platform. Example:
 The `sorc` directory contains the source code.
 
 The `reg_tests` directory contains the consistency test code.
+See [Testing](https://noaa-emcufs-utils.readthedocs.io/en/latest/testing.html)
+([source](docs/source/testing.rst)) for how to configure and run the
+consistency and unit tests.
 
 The `fix` directory contains links to directories containing
 large, static data files used by UFS_UTILS programs.
