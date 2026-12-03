@@ -46,7 +46,7 @@ cd "${WORK_DIR}" || { echo "Can't change directory to '${WORK_DIR}'.. exiting"; 
 rm -f reg_test_results.txt
 rm -rf UFS_UTILS
 
-git clone -b "${REPO_BRANCH}" "${REPO_LOC}"
+git clone --recurse-submodules -b "${REPO_BRANCH}" "${REPO_LOC}"
 rc=$?
 
 ### Check to see if the clone was successful.
