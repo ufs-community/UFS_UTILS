@@ -123,8 +123,8 @@ find_package(ip 3.3.3 REQUIRED)
 #       This requires an update to ccpp-physics and global_cycle's
 #       sfcsub.F module.
 #if(ip_VERSION LESS 5.0)
-  find_package(sp 2.3.3 REQUIRED)
-#endif()
+# find_package(sp 2.3.3 REQUIRED)
+#ndif()
 find_package(g2 3.4.3 REQUIRED)
 
 # If doxygen documentation we enabled, build it. This must come before
