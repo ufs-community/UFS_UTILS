@@ -117,8 +117,8 @@ ulimit -s unlimited
 
 source ${BASE_DIR}/sorc/machine-setup.sh > /dev/null 2>&1
 module use ${BASE_DIR}/modulefiles
-if [[ -f ${BASE_DIR}/modulefiles/build.$target.intelllvm.lua ]]; then
-  module load build.$target.intelllvm
+if [[ -f ${BASE_DIR}/modulefiles/build.$target.oneapi.lua ]]; then
+  module load build.$target.oneapi
 else
   module load build.$target.intel
 fi

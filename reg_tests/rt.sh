@@ -30,7 +30,7 @@ fi
 if [[ "$(hostname)" =~ "WCOSS2" ]]; then
   compiler="intel"
 else
-  compiler="intelllvm"
+  compiler="oneapi"
 fi
 export compiler
 

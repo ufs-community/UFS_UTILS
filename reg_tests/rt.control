@@ -19,7 +19,7 @@ case ${MACHINE_ID,,} in
         PROJECT_CODE="nems"
         QUEUE="batch"
         SCHEDULER="slurm"
-        COMPILER="intelllvm"
+        COMPILER="oneapi"
         ;;
     orion)
         WORK_DIR="/work/noaa/stmp/${LOGNAME}/ufs_utils"
@@ -27,15 +27,16 @@ case ${MACHINE_ID,,} in
         PROJECT_CODE="nems"
         QUEUE="batch"
         SCHEDULER="slurm"
-        COMPILER="intelllvm"
+        COMPILER="oneapi"
         ;;
     ursa)
-        WORK_DIR="/scratch4/NCEPDEV/stmp/${LOGNAME}/ufs_utils"
+        #WORK_DIR="/scratch4/NCEPDEV/stmp/${LOGNAME}/ufs_utils"
+        WORK_DIR="/scratch4/NAGAPE/epic/David.Burrows/ufs_utils/dec2/rundir"
         HOMEreg="/scratch3/NCEPDEV/nems/role.ufsutils/ufs_utils/reg_tests"
         PROJECT_CODE="nems"
         QUEUE="batch"
         SCHEDULER="slurm"
-        COMPILER="intelllvm"
+        COMPILER="oneapi"
         ;;
     gaeac6)
         WORK_DIR="/gpfs/f6/infra-cpu/scratch/${LOGNAME}/ufs_utils"
@@ -43,7 +44,7 @@ case ${MACHINE_ID,,} in
         PROJECT_CODE="infra-cpu"
         QUEUE="normal"
         SCHEDULER="slurm"
-        COMPILER="intelllvm"
+        COMPILER="oneapi"
         ;;
     wcoss2)
         WORK_DIR="/lfs/h2/emc/stmp/${LOGNAME}/ufs_utils"

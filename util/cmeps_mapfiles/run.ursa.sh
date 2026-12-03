@@ -35,7 +35,7 @@ set -x
 UFS_DIR=$PWD/../..
 source "${UFS_DIR}"/sorc/machine-setup.sh > /dev/null 2>&1
 module use "${UFS_DIR}"/modulefiles
-module load "build.${target}.intelllvm"
+module load "build.${target}.oneapi"
 module list
 
 export FIX_DIR=/scratch3/NCEPDEV/global/role.glopara/fix

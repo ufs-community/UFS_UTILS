@@ -31,7 +31,7 @@ set -x
 UFS_DIR=$PWD/../..
 source $UFS_DIR/sorc/machine-setup.sh > /dev/null 2>&1
 module use $UFS_DIR/modulefiles
-module load build.$target.intelllvm
+module load build.$target.oneapi
 module list
 
 export OUTPUT_DIR=/scratch4/NCEPDEV/stmp/$USER/datmmesh_gen

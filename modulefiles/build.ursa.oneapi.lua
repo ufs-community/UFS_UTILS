@@ -1,5 +1,5 @@
 help([[
-Load environment to compile UFS_UTILS on Ursa using Intelllvm
+Load environment to compile UFS_UTILS on Ursa using OneAPI
 ]])
 
 prepend_path("MODULEPATH", "/contrib/spack-stack/spack-stack-2.1.1/envs/ue-crtm-3.1.6-oneapi-2025.3.1/modules/Core/")
