@@ -31,7 +31,7 @@ case ${MACHINE_ID,,} in
         ;;
     ursa)
         #WORK_DIR="/scratch4/NCEPDEV/stmp/${LOGNAME}/ufs_utils"
-        WORK_DIR="/scratch4/NAGAPE/epic/David.Burrows/ufs_utils/dec3_merge_ufs-utils_branches/UFS_UTILS/reg_tests"
+        WORK_DIR="/scratch4/NAGAPE/epic/David.Burrows/ufs_utils/dec3_merge_ufs-utils_branches/UFS_UTILS/reg_tests/rundir"
         HOMEreg="/scratch3/NCEPDEV/nems/role.ufsutils/ufs_utils/reg_tests"
         PROJECT_CODE="nems"
         QUEUE="batch"
