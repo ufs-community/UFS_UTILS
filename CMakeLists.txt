@@ -113,10 +113,19 @@ if(CHGRES_ALL)
   find_package(sfcio 1.4.0 REQUIRED)
 endif()
 find_package(w3emc 2.9.0 REQUIRED)
+
+## 2 choices for bacio 1) failed with llvm
 find_package(bacio 2.4.0 REQUIRED)
-if(NOT bacio::bacio_4)
+#if(NOT bacio::bacio_4)
+#  add_library(bacio::bacio_4 ALIAS bacio::bacio)
+#endif()
+
+if(NOT TARGET bacio::bacio_4)
   add_library(bacio::bacio_4 ALIAS bacio::bacio)
+else()
+  add_library(bacio::bacio ALIAS bacio::bacio_4)
 endif()
+
 if(CHGRES_ALL OR GBLEVENTS)
   find_package(nemsio 2.5.0 REQUIRED)
   find_package(sigio 2.3.0 REQUIRED)
