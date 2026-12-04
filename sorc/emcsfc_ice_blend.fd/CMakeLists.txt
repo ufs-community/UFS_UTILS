@@ -10,7 +10,7 @@ set(exe_name emcsfc_ice_blend)
 add_executable(${exe_name} ${fortran_src})
 target_link_libraries(
   ${exe_name}
-  bacio::bacio
+  bacio::bacio_4
   g2::g2_4
   w3emc::w3emc_4)
 

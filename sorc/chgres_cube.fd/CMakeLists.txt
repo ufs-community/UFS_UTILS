@@ -57,7 +57,8 @@ target_link_libraries(
   chgres_cube_lib
   PUBLIC
   g2::g2_d
-  bacio::bacio
+#  bacio::bacio
+  bacio::bacio_4
   ip::ip_d
   w3emc::w3emc_d
   esmf
