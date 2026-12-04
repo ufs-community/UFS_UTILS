@@ -30,7 +30,12 @@ if [[ "$target" == "linux.*" || "$target" == "macosx.*" ]]; then
 else
   set +x
   module use "${DIR_ROOT}/modulefiles"
-  if [[ "$compiler" == "intelllvm" ]]; then
+  if [[ "$compiler" == "oneapi" ]]; then
+    if [[ ! -f ${DIR_ROOT}/modulefiles/build.$target.$compiler.lua ]];then
+      echo "OneAPI not available. Will use Intel Classic."
+      compiler=intel
+    fi
+  elif [[ "$compiler" == "intelllvm" ]]; then
     if [[ ! -f ${DIR_ROOT}/modulefiles/build.$target.$compiler.lua ]];then
       echo "IntelLLVM not available. Will use Intel Classic."
       compiler=intel
