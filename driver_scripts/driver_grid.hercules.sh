@@ -64,7 +64,7 @@ set -x
 
 source ../sorc/machine-setup.sh > /dev/null 2>&1
 module use ../modulefiles
-module load build.$target.oneapi
+module load build.$target.intelllvm
 module list
 
 #-----------------------------------------------------------------------
