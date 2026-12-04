@@ -1,5 +1,4 @@
 #!/bin/bash
-set -x
 
 wait_for_fin() {
   set -xu
