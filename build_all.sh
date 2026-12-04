@@ -19,9 +19,8 @@ source "${DIR_ROOT}/sorc/machine-setup.sh"
 
 # User Options
 target=${target:-"NULL"}
-compiler=${compiler:-"oneapi"} # If oneapi is not available on the machine, will
-                                  # default to Intel classic.
-
+compiler=${compiler:-"oneapi"} # If IntelOneAPI or IntelLLVM are not available 
+							   # on the machine, will default to Intel classic.
 if [[ "$target" == "linux.*" || "$target" == "macosx.*" ]]; then
   unset -f module
   set +x
@@ -48,11 +47,11 @@ fi
 
 # Ensure the submodules have been initialized.
 
-#if [[ ! -d "${DIR_ROOT}/ccpp-physics/physics" ]]; then
-#  cd "${DIR_ROOT}"
-#  git submodule init
-#  git submodule update
-#fi
+if [[ ! -d "${DIR_ROOT}/ccpp-physics/physics" ]]; then
+  cd "${DIR_ROOT}"
+  git submodule init
+  git submodule update
+fi
 
 # Collect BUILD Options
 CMAKE_FLAGS+=" -DCMAKE_BUILD_TYPE=${BUILD_TYPE:-Release}"
