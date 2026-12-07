@@ -13,7 +13,7 @@ endif()
 add_library(gblevents STATIC gblevents.f)
 
 target_link_libraries(gblevents PRIVATE nemsio::nemsio sigio::sigio
-  NetCDF::NetCDF_Fortran ip::ip_4)
+  NetCDF::NetCDF_Fortran)
 
 install(
   TARGETS gblevents
