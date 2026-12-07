@@ -30,8 +30,7 @@ case ${MACHINE_ID,,} in
         COMPILER="intelllvm"
         ;;
     ursa)
-        #WORK_DIR="/scratch4/NCEPDEV/stmp/${LOGNAME}/ufs_utils"
-        WORK_DIR="/scratch4/NAGAPE/epic/David.Burrows/ufs_utils/dec4/ss2.1.1_ip_1/reg_tests/rundir_llvm"
+        WORK_DIR="/scratch4/NCEPDEV/stmp/${LOGNAME}/ufs_utils"
         HOMEreg="/scratch3/NCEPDEV/nems/role.ufsutils/ufs_utils/reg_tests"
         PROJECT_CODE="nems"
         QUEUE="batch"
@@ -74,7 +73,7 @@ RUN_WEIGHT_GEN="true"
 
 # Where to send mail when job is completed?
 # Please use quotes and put a space between multiple email addresses.
-MAILTO="david.burrows@noaa.gov"
+MAILTO=""
 
 HOMEUFSUTILS="${RT_DIR}/.."
 export HOMEUFSUTILS
@@ -89,8 +88,6 @@ REPO_BRANCH="develop"
 # REPO_LOC="https://github.com/ufs-community/UFS_UTILS.git"
 REPO_LOC="git@github.com:ufs-community/UFS_UTILS.git"
 ######
-REPO_BRANCH="feature/ss2.1.1_ip_1"
-REPO_LOC="https://github.com/DavidBurrows-NCO/UFS_UTILS.git"
 
 # Shouldn't need to edit below here #
 

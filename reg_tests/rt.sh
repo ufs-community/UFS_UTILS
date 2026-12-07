@@ -45,7 +45,7 @@ cd "${WORK_DIR}" || { echo "Can't change directory to '${WORK_DIR}'.. exiting"; 
 rm -f reg_test_results.txt
 rm -rf UFS_UTILS
 
-git clone --recurse-submodules -b "${REPO_BRANCH}" "${REPO_LOC}"
+git clone -b "${REPO_BRANCH}" "${REPO_LOC}"
 rc=$?
 
 ### Check to see if the clone was successful.
@@ -64,18 +64,18 @@ cd UFS_UTILS || { echo "Can't change directory into 'UFS_UTILS'.. exiting"; exit
 # shellcheck source=../sorc/machine-setup.sh
 source sorc/machine-setup.sh
 
-#current_hash=$(git rev-parse HEAD)
-#
-#if [[ -f "${WORK_DIR}/prev_hash.txt" ]]; then
-#    prev_hash=$(cat "${WORK_DIR}/prev_hash.txt")
-#    if [[ "${current_hash}" == "${prev_hash}" ]]; then
-#        date
-#        echo ""
-#        echo "UFS_UTILS has not changed since last time. Not building."
-#        echo "UFS_UTILS hash: ${current_hash}"
-#        exit 0
-#    fi
-#fi
+current_hash=$(git rev-parse HEAD)
+
+if [[ -f "${WORK_DIR}/prev_hash.txt" ]]; then
+    prev_hash=$(cat "${WORK_DIR}/prev_hash.txt")
+    if [[ "${current_hash}" == "${prev_hash}" ]]; then
+        date
+        echo ""
+        echo "UFS_UTILS has not changed since last time. Not building."
+        echo "UFS_UTILS hash: ${current_hash}"
+        exit 0
+    fi
+fi
 
 echo "Started on $(hostname -s)" >> "${WORK_DIR}/reg_test_results.txt"
 ./build_all.sh || { echo "ERROR: Failed to build UFS_UTILS"; exit; }
