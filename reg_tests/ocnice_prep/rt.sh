@@ -137,15 +137,8 @@ while getopts :bcmh opt; do
     esac
 done
 
-compiler=${compiler:-oneapi}
-if [[ "$compiler" == "oneapi" ]]; then
-  if [[ ! -f ${PATHTR}/modulefiles/build.${MACHINE_ID}.$compiler.lua ]];then
-    set +x
-    echo "OneAPI not available. Will use Intel Classic."
-    set -x
-    compiler=intel
-  fi
-elif [[ "$compiler" == "intelllvm" ]]; then
+compiler=${compiler:-intelllvm}
+if [[ "$compiler" == "intelllvm" ]]; then
   if [[ ! -f ${PATHTR}/modulefiles/build.${MACHINE_ID}.$compiler.lua ]];then
     set +x
     echo "IntelLLVM not available. Will use Intel Classic."
