@@ -19,8 +19,8 @@ source "${DIR_ROOT}/sorc/machine-setup.sh"
 
 # User Options
 target=${target:-"NULL"}
-compiler=${compiler:-"oneapi"} # If IntelOneAPI or IntelLLVM are not available 
-							   # on the machine, will default to Intel classic.
+compiler=${compiler:-"intelllvm"} # If IntelLLVM is not available on the machine, will
+								  # default to Intel classic.
 if [[ "$target" == "linux.*" || "$target" == "macosx.*" ]]; then
   unset -f module
   set +x
@@ -29,12 +29,7 @@ if [[ "$target" == "linux.*" || "$target" == "macosx.*" ]]; then
 else
   set +x
   module use "${DIR_ROOT}/modulefiles"
-  if [[ "$compiler" == "oneapi" ]]; then
-    if [[ ! -f ${DIR_ROOT}/modulefiles/build.$target.$compiler.lua ]];then
-      echo "OneAPI not available. Will use Intel Classic."
-      compiler=intel
-    fi
-  elif [[ "$compiler" == "intelllvm" ]]; then
+  if [[ "$compiler" == "intelllvm" ]]; then
     if [[ ! -f ${DIR_ROOT}/modulefiles/build.$target.$compiler.lua ]];then
       echo "IntelLLVM not available. Will use Intel Classic."
       compiler=intel

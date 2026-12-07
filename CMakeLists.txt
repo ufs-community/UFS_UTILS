@@ -114,12 +114,7 @@ if(CHGRES_ALL)
 endif()
 find_package(w3emc 2.9.0 REQUIRED)
 
-## 2 choices for bacio 1) failed with llvm
 find_package(bacio 2.4.0 REQUIRED)
-#if(NOT bacio::bacio_4)
-#  add_library(bacio::bacio_4 ALIAS bacio::bacio)
-#endif()
-
 if(NOT TARGET bacio::bacio_4)
   add_library(bacio::bacio_4 ALIAS bacio::bacio)
 else()
