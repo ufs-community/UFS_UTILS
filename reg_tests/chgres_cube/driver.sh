@@ -128,7 +128,7 @@ declare -a TEST_IDS=()
 
 case ${MACHINE_ID,,} in
     hercules)
-        submit_test 01 6 1 75G 0:15:00 hercules false false false c96.fv3.restart c96.fv3.restart.sh false
+        submit_test 01 6 1 75G 0:15:00 hercules false false c96.fv3.restart c96.fv3.restart.sh false
         submit_test 02 6 1 75G 0:15:00 hercules false false c192.fv3.history c192.fv3.history.sh false
         submit_test 03 6 2 75G 0:10:00 hercules false false c96.fv3.netcdf c96.fv3.netcdf.sh false
         submit_test 04 6 1 75G 0:05:00 hercules false false c192.gfs.grib2 c192.gfs.grib2.sh false
