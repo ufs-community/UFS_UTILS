@@ -20,7 +20,8 @@ source "${DIR_ROOT}/sorc/machine-setup.sh"
 # User Options
 target=${target:-"NULL"}
 compiler=${compiler:-"intelllvm"} # If IntelLLVM is not available on the machine, will
-								  # default to Intel classic.
+                                  # default to Intel classic.
+
 if [[ "$target" == "linux.*" || "$target" == "macosx.*" ]]; then
   unset -f module
   set +x
