@@ -78,6 +78,7 @@ if [[ -f "${WORK_DIR}/prev_hash.txt" ]]; then
 fi
 
 echo "Started on $(hostname -s)" >> "${WORK_DIR}/reg_test_results.txt"
+
 ./build_all.sh || { echo "ERROR: Failed to build UFS_UTILS"; exit; }
 
 if [[ ${MACHINE_ID} == "wcoss2" ]]; then
