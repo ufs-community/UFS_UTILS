@@ -35,7 +35,7 @@ case ${MACHINE_ID,,} in
         PROJECT_CODE="nems"
         QUEUE="batch"
         SCHEDULER="slurm"
-        COMPILER="intelllvm"
+        COMPILER="intelllvm" # intelllvm or oneapi
         ;;
     gaeac6)
         WORK_DIR="/gpfs/f6/infra-cpu/scratch/${LOGNAME}/ufs_utils"

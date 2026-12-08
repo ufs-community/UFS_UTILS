@@ -68,11 +68,11 @@ if(NOT CMAKE_BUILD_TYPE MATCHES "^(Debug|Release|RelWithDebInfo|MinSizeRel)$")
 endif()
 
 # Set compiler flags.
-if(CMAKE_Fortran_COMPILER_ID MATCHES "^(Intel|IntelLLVM)$")
+if(CMAKE_Fortran_COMPILER_ID MATCHES "^(Intel|IntelLLVM|OneAPI)$")
   set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -g -traceback")
   set(CMAKE_Fortran_FLAGS_RELEASE "-O3 -fp-model precise")
   set(CMAKE_Fortran_FLAGS_DEBUG "-O0 -check all -ftrapuv")
-  if(CMAKE_Fortran_COMPILER_ID MATCHES "^(IntelLLVM)$")
+  if(CMAKE_Fortran_COMPILER_ID MATCHES "^(IntelLLVM|OneAPI)$")
     set(CMAKE_Fortran_FLAGS_DEBUG "${CMAKE_Fortran_FLAGS_DEBUG} -check nouninit")
   endif()
   if(APPLE)
@@ -90,7 +90,7 @@ elseif(CMAKE_Fortran_COMPILER_ID MATCHES "^(GNU)$")
   set(CMAKE_Fortran_FLAGS_DEBUG "-O0 -ggdb -Wall -fcheck=all")
 endif()
 
-if(CMAKE_C_COMPILER_ID MATCHES "^(Intel|IntelLLVM)$")
+if(CMAKE_C_COMPILER_ID MATCHES "^(Intel|IntelLLVM|OneAPI)$")
   set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -traceback")
   set(CMAKE_C_FLAGS_DEBUG "-O0")
   if(CMAKE_C_COMPILER_ID MATCHES "^(Intel)$")
@@ -113,7 +113,14 @@ if(CHGRES_ALL)
   find_package(sfcio 1.4.0 REQUIRED)
 endif()
 find_package(w3emc 2.9.0 REQUIRED)
+
 find_package(bacio 2.4.0 REQUIRED)
+if(NOT TARGET bacio::bacio_4)
+  add_library(bacio::bacio_4 ALIAS bacio::bacio)
+else()
+  add_library(bacio::bacio ALIAS bacio::bacio_4)
+endif()
+
 if(CHGRES_ALL OR GBLEVENTS)
   find_package(nemsio 2.5.0 REQUIRED)
   find_package(sigio 2.3.0 REQUIRED)
@@ -122,9 +129,9 @@ find_package(ip 3.3.3 REQUIRED)
 # TODO: Disable sp when using ip v5.0+.
 #       This requires an update to ccpp-physics and global_cycle's
 #       sfcsub.F module.
-#if(ip_VERSION LESS 5.0)
+if(ip_VERSION LESS 5.0)
   find_package(sp 2.3.3 REQUIRED)
-#endif()
+endif()
 find_package(g2 3.4.3 REQUIRED)
 
 # If doxygen documentation we enabled, build it. This must come before

@@ -12,6 +12,7 @@
  use ESMF_LogPublicMod
 
  use utilities, only                    : error_handler, netcdf_err
+ use sp_mod, only: splat
  implicit none
 
  private
