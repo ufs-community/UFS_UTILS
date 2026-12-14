@@ -84,9 +84,12 @@ UPDATE_BASELINE="FALSE"
 ######
 
 ### REPO INFO ###
-REPO_BRANCH="develop"
+#REPO_BRANCH="develop"
 # REPO_LOC="https://github.com/ufs-community/UFS_UTILS.git"
-REPO_LOC="git@github.com:ufs-community/UFS_UTILS.git"
+#REPO_LOC="git@github.com:ufs-community/UFS_UTILS.git"
+REPO_BRANCH="fix/remove_logicals_compile_warning"
+# REPO_LOC="https://github.com/ufs-community/UFS_UTILS.git"
+REPO_LOC="git@github.com:dpsarmie/UFS_UTILS.git"
 ######
 
 # Shouldn't need to edit below here #
