@@ -98,9 +98,6 @@ OMP_NUM_THREADS_CY=2
 OMP_PLACES=cores
 NWPROD="${WORK_DIR}/UFS_UTILS"
 
-    export DATA="${DATA_DIR}/test${suffix}"
-    export COMOUT=$DATA
-
 export DATA_DIR OMP_NUM_THREADS_CY OMP_PLACES HOMEreg NWPROD
 LOG_FILE=consistency.log
 SUM_FILE=summary.log
@@ -110,62 +107,61 @@ rm -f ${LOG_FILE}* ${SUM_FILE}
 
 declare -a TEST_IDS=()
 
+submit_global_cycle_test() {
+    local suffix="$1"; shift
+    local data_suffix="$suffix"
+
+    if [[ "${MACHINE_ID,,}" == "nimbus" ]]; then
+        data_suffix="${suffix#0}"
+    fi
+
+    export DATA="${DATA_DIR}/test${data_suffix}"
+    export COMOUT=$DATA
+    submit_test "$suffix" "$@"
+}
+
 case ${MACHINE_ID,,} in
     hercules)
-        export DATA="${DATA_DIR}/test1"
-        export COMOUT=$DATA
-        submit_test 01 6 1 50G 0:05:00 false C768.fv3gfs C768.fv3gfs.sh false
-        export DATA="${DATA_DIR}/test1"
-        export COMOUT=$DATA
-        submit_test 03 6 1 50G 0:05:00 false C768.lndincsnow C768.lndincsnow.sh false
-        submit_test 04 6 1 50G 0:05:00 false C48.noahmp.coupled C48.noahmp.coupled.sh false
-        submit_test 05 6 1 50G 0:05:00 false C192.jedi_lndincsoilnoahmp C192.jedi_lndincsoilnoahmp.sh false
-        submit_test 06 6 1 50G 0:05:00 false C192.gsitile_lndincsoilnoahmp C192.gsitile_lndincsoilnoahmp.sh false
+        submit_global_cycle_test 01 6 1 50G 0:05:00 false C768.fv3gfs C768.fv3gfs.sh false
+        submit_global_cycle_test 03 6 1 50G 0:05:00 false C768.lndincsnow C768.lndincsnow.sh false
+        submit_global_cycle_test 04 6 1 50G 0:05:00 false C48.noahmp.coupled C48.noahmp.coupled.sh false
+        submit_global_cycle_test 05 6 1 50G 0:05:00 false C192.jedi_lndincsoilnoahmp C192.jedi_lndincsoilnoahmp.sh false
+        submit_global_cycle_test 06 6 1 50G 0:05:00 false C192.gsitile_lndincsoilnoahmp C192.gsitile_lndincsoilnoahmp.sh false
         ;;
     orion)
-        submit_test 01 6 1 50G 0:05:00 false C768.fv3gfs C768.fv3gfs.sh false
-        submit_test 03 6 1 50G 0:05:00 false C768.lndincsnow C768.lndincsnow.sh false
-        submit_test 04 6 1 50G 0:05:00 false C48.noahmp.coupled C48.noahmp.coupled.sh false
-        submit_test 05 6 1 50G 0:05:00 false C192.jedi_lndincsoilnoahmp C192.jedi_lndincsoilnoahmp.sh false
-        submit_test 06 6 1 50G 0:05:00 false C192.gsitile_lndincsoilnoahmp C192.gsitile_lndincsoilnoahmp.sh false
+        submit_global_cycle_test 01 6 1 50G 0:05:00 false C768.fv3gfs C768.fv3gfs.sh false
+        submit_global_cycle_test 03 6 1 50G 0:05:00 false C768.lndincsnow C768.lndincsnow.sh false
+        submit_global_cycle_test 04 6 1 50G 0:05:00 false C48.noahmp.coupled C48.noahmp.coupled.sh false
+        submit_global_cycle_test 05 6 1 50G 0:05:00 false C192.jedi_lndincsoilnoahmp C192.jedi_lndincsoilnoahmp.sh false
+        submit_global_cycle_test 06 6 1 50G 0:05:00 false C192.gsitile_lndincsoilnoahmp C192.gsitile_lndincsoilnoahmp.sh false
         ;;
     ursa)
-        submit_test 01 6 1 50G 0:05:00 false C768.fv3gfs C768.fv3gfs.sh false
-        submit_test 03 6 1 50G 0:05:00 false C768.lndincsnow C768.lndincsnow.sh false
-        submit_test 04 6 1 50G 0:05:00 false C48.noahmp.coupled C48.noahmp.coupled.sh false
-        submit_test 05 6 1 50G 0:05:00 false C192.jedi_lndincsoilnoahmp C192.jedi_lndincsoilnoahmp.sh false
-        submit_test 06 6 1 50G 0:05:00 false C192.gsitile_lndincsoilnoahmp C192.gsitile_lndincsoilnoahmp.sh false
+        submit_global_cycle_test 01 6 1 50G 0:05:00 false C768.fv3gfs C768.fv3gfs.sh false
+        submit_global_cycle_test 03 6 1 50G 0:05:00 false C768.lndincsnow C768.lndincsnow.sh false
+        submit_global_cycle_test 04 6 1 50G 0:05:00 false C48.noahmp.coupled C48.noahmp.coupled.sh false
+        submit_global_cycle_test 05 6 1 50G 0:05:00 false C192.jedi_lndincsoilnoahmp C192.jedi_lndincsoilnoahmp.sh false
+        submit_global_cycle_test 06 6 1 50G 0:05:00 false C192.gsitile_lndincsoilnoahmp C192.gsitile_lndincsoilnoahmp.sh false
         ;;
     gaeac6)
-        submit_test 01 6 1 0 0:05:00 false C768.fv3gfs C768.fv3gfs.sh false
-        submit_test 03 6 1 0 0:05:00 false C768.lndincsnow C768.lndincsnow.sh false
-        submit_test 04 6 1 0 0:05:00 false C48.noahmp.coupled C48.noahmp.coupled.sh false
-        submit_test 05 6 1 0 0:05:00 false C192.jedi_lndincsoilnoahmp C192.jedi_lndincsoilnoahmp.sh false
-        submit_test 06 6 1 0 0:05:00 false C192.gsitile_lndincsoilnoahmp C192.gsitile_lndincsoilnoahmp.sh false
+        submit_global_cycle_test 01 6 1 0 0:05:00 false C768.fv3gfs C768.fv3gfs.sh false
+        submit_global_cycle_test 03 6 1 0 0:05:00 false C768.lndincsnow C768.lndincsnow.sh false
+        submit_global_cycle_test 04 6 1 0 0:05:00 false C48.noahmp.coupled C48.noahmp.coupled.sh false
+        submit_global_cycle_test 05 6 1 0 0:05:00 false C192.jedi_lndincsoilnoahmp C192.jedi_lndincsoilnoahmp.sh false
+        submit_global_cycle_test 06 6 1 0 0:05:00 false C192.gsitile_lndincsoilnoahmp C192.gsitile_lndincsoilnoahmp.sh false
         ;;
     wcoss2)
-        submit_test 01 12 1 15G 0:05:00 false C768.fv3gfs C768.fv3gfs.sh false
-        submit_test 03 12 1 15G 0:05:00 false C768.lndincsnow C768.lndincsnow.sh false
-        submit_test 04 12 1 15G 0:05:00 false C48.noahmp.coupled C48.noahmp.coupled.sh false
-        submit_test 05 12 1 15G 0:05:00 false C192.jedi_lndincsoilnoahmp C192.jedi_lndincsoilnoahmp.sh false
-        submit_test 06 12 1 15G 0:05:00 false C192.gsitile_lndincsoilnoahmp C192.gsitile_lndincsoilnoahmp.sh false
+        submit_global_cycle_test 01 12 1 15G 0:05:00 false C768.fv3gfs C768.fv3gfs.sh false
+        submit_global_cycle_test 03 12 1 15G 0:05:00 false C768.lndincsnow C768.lndincsnow.sh false
+        submit_global_cycle_test 04 12 1 15G 0:05:00 false C48.noahmp.coupled C48.noahmp.coupled.sh false
+        submit_global_cycle_test 05 12 1 15G 0:05:00 false C192.jedi_lndincsoilnoahmp C192.jedi_lndincsoilnoahmp.sh false
+        submit_global_cycle_test 06 12 1 15G 0:05:00 false C192.gsitile_lndincsoilnoahmp C192.gsitile_lndincsoilnoahmp.sh false
         ;;
     nimbus)
-        export DATA="${DATA_DIR}/test1"
-        export COMOUT=$DATA
-        submit_test 01 12 1 15G 0:05:00 false C768.fv3gfs C768.fv3gfs.sh false
-        export DATA="${DATA_DIR}/test3"
-        export COMOUT=$DATA
-        submit_test 03 12 1 15G 0:05:00 false C768.lndincsnow C768.lndincsnow.sh false
-        export DATA="${DATA_DIR}/test4"
-        export COMOUT=$DATA
-        submit_test 04 12 1 15G 0:05:00 false C48.noahmp.coupled C48.noahmp.coupled.sh false
-        export DATA="${DATA_DIR}/test5"
-        export COMOUT=$DATA
-        submit_test 05 12 1 15G 0:05:00 false C192.jedi_lndincsoilnoahmp C192.jedi_lndincsoilnoahmp.sh false
-        export DATA="${DATA_DIR}/test6"
-        export COMOUT=$DATA
-        submit_test 06 12 1 15G 0:05:00 false C192.gsitile_lndincsoilnoahmp C192.gsitile_lndincsoilnoahmp.sh false
+        submit_global_cycle_test 01 12 1 15G 0:05:00 false C768.fv3gfs C768.fv3gfs.sh false
+        submit_global_cycle_test 03 12 1 15G 0:05:00 false C768.lndincsnow C768.lndincsnow.sh false
+        submit_global_cycle_test 04 12 1 15G 0:05:00 false C48.noahmp.coupled C48.noahmp.coupled.sh false
+        submit_global_cycle_test 05 12 1 15G 0:05:00 false C192.jedi_lndincsoilnoahmp C192.jedi_lndincsoilnoahmp.sh false
+        submit_global_cycle_test 06 12 1 15G 0:05:00 false C192.gsitile_lndincsoilnoahmp C192.gsitile_lndincsoilnoahmp.sh false
         ;;
     *)
         echo "Error: Unsupported machine '${MACHINE_ID}'"
