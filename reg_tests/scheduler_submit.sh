@@ -107,6 +107,9 @@ submit_test() {
         if [[ -n "${partition}" && "${partition}" != "false" ]]; then
             slurm_args+=(--partition="${partition}")
         fi
+        if [[ -n "${PROJECT_CODE}" && "${PROJECT_CODE}" != "false" ]]; then
+            slurm_args+=(-A "${PROJECT_CODE}")
+        fi
         if [[ -n "${slurmcluster}" && "${slurmcluster}" != "false" ]]; then
             slurm_args+=(--clusters="${slurmcluster}")
         fi
