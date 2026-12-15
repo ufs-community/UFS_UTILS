@@ -46,11 +46,11 @@ case ${MACHINE_ID,,} in
     gaeac6)
         WORK_DIR="/gpfs/f6/infra-cpu/scratch/${LOGNAME}/ufs_utils"
         HOMEreg="/gpfs/f6/infra-cpu/world-shared/emc.nemspara/ufs_utils/reg_tests"
-        PROJECT_CODE="infra-cpu"
+        PROJECT_CODE="drsa-precip3"
         QUEUE="normal"
         SCHEDULER="slurm"
         COMPILER="intelllvm"
-        PARTITION="c6"
+        PARTITION="batch"
         SLURM_CLUSTER="c6"
         APRUN_ADDITIONS=""
         ;;
