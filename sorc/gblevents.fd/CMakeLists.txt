@@ -1,5 +1,5 @@
 
-if(CMAKE_Fortran_COMPILER_ID MATCHES "^(Intel|IntelLLVM)$")
+if(CMAKE_Fortran_COMPILER_ID MATCHES "^(Intel|IntelLLVM|OneAPI)$")
   set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -r8")
   set(CMAKE_Fortran_FLAGS_RELEASE "-O3")
 elseif(CMAKE_Fortran_COMPILER_ID MATCHES "^(GNU)$")
@@ -13,7 +13,7 @@ endif()
 add_library(gblevents STATIC gblevents.f)
 
 target_link_libraries(gblevents PRIVATE nemsio::nemsio sigio::sigio
-  NetCDF::NetCDF_Fortran)
+  NetCDF::NetCDF_Fortran ip::ip_4)
 
 install(
   TARGETS gblevents

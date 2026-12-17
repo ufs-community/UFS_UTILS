@@ -3772,6 +3772,7 @@ C>               IDRT=256 FOR EQUALLY-SPACED GRID EXCLUDING POLES)
       subroutine getlats(idrt)
 
       USE GBLEVN_MODULE
+      use sp_mod, only: splat
 !      integer :: jmax
 !      real,allocatable :: slat(:),wlat(:)
 !      real :: rad2deg

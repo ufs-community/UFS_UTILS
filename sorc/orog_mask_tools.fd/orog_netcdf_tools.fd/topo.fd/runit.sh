@@ -15,7 +15,7 @@ set -x
 
 source ../../../machine-setup.sh > /dev/null 2>&1
 module use ../../../../modulefiles
-module load build.$target.intelllvm
+module load build.$target.$compiler
 module list
 
 ../../../../exec/topo.exe
