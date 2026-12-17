@@ -38,6 +38,9 @@ submit_test() {
     LOG_FILE=${LOG_FILE:-"slurm_job"}
     local partition=${PARTITION:?}
     local slurmcluster=${SLURM_CLUSTER:-false}
+    if [[ ${slurmcluster} == "c6" ]]; then
+        mem=0
+    fi
 
     local logfile="${LOG_FILE}${logsuffix}"
 
