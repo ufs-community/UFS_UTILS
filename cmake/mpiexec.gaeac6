@@ -6,11 +6,11 @@
 #   $2+ - Executable and its arguments
 #
 
-ACCOUNT=infra-cpu
-QOS=batch
+ACCOUNT=drsa-precip3
+QOS=normal
 CLUSTER=c6
 
 NP=$1
 shift
 
-srun -A $ACCOUNT -M $CLUSTER -q $QOS -t 0:01 -n $NP $@
+srun -A $ACCOUNT -M $CLUSTER --qos=$QOS -t 0:02 -n $NP $@

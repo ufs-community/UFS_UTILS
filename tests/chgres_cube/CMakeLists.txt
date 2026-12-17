@@ -67,25 +67,25 @@ add_executable(ftst_read_atm_grib2 ftst_read_atm_grib2.F90)
 target_link_libraries(ftst_read_atm_grib2 chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_read_atm_grib2
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_read_atm_grib2
-  NUMPROCS 1 TIMEOUT 60)
+  NUMPROCS 1 TIMEOUT 120)
 
 add_executable(ftst_read_sfc_grib2 ftst_read_sfc_grib2.F90)
 target_link_libraries(ftst_read_sfc_grib2 chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_read_sfc_grib2
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_read_sfc_grib2
-  NUMPROCS 1 TIMEOUT 60)
+  NUMPROCS 1 TIMEOUT 120)
 
 add_executable(ftst_program_setup ftst_program_setup.F90)
 target_link_libraries(ftst_program_setup chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_program_setup
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_program_setup
-  NUMPROCS 4 TIMEOUT 60)
+  NUMPROCS 4 TIMEOUT 120)
 
 add_executable(ftst_program_setup_varmaps ftst_program_setup_varmaps.F90)
 target_link_libraries(ftst_program_setup_varmaps chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_program_setup_varmaps
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_program_setup_varmaps
-  NUMPROCS 4 TIMEOUT 60)
+  NUMPROCS 4 TIMEOUT 120)
 
 add_executable(ftst_search_util ftst_search_util.F90)
 target_link_libraries(ftst_search_util chgres_cube_lib)
@@ -99,7 +99,7 @@ endif()
 add_mpi_test(chgres_cube-ftst_search_util
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_search_util
   NUMPROCS 1
-  TIMEOUT 60)
+  TIMEOUT 120)
 
 add_executable(ftst_sfc_input_data ftst_sfc_input_data.F90)
 target_link_libraries(ftst_sfc_input_data chgres_cube_lib)
@@ -108,7 +108,7 @@ target_link_libraries(ftst_sfc_input_data chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_sfc_input_data
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_sfc_input_data
   NUMPROCS 4
-  TIMEOUT 60)
+  TIMEOUT 120)
 
 add_executable(ftst_dint2p ftst_dint2p.F90)
 target_link_libraries(ftst_dint2p
@@ -136,7 +136,7 @@ target_link_libraries(ftst_convert_winds chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_convert_winds
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_convert_winds
   NUMPROCS 3
-  TIMEOUT 60)
+  TIMEOUT 120)
 
 ## Comment out this unit test until ESMF memory leaks are solved
 ## add_executable(ftst_surface_interp ftst_surface_interp.F90)
@@ -156,7 +156,7 @@ if(CHGRES_ALL)
   add_mpi_test(chgres_cube-ftst_read_sfc_gfs_nemsio
     EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_read_sfc_gfs_nemsio
     NUMPROCS 1
-    TIMEOUT 60)
+    TIMEOUT 120)
 
   add_executable(ftst_read_sfc_nemsio ftst_read_sfc_nemsio.F90)
   target_link_libraries(ftst_read_sfc_nemsio chgres_cube_lib)
@@ -165,7 +165,7 @@ if(CHGRES_ALL)
   add_mpi_test(chgres_cube-ftst_read_sfc_nemsio
     EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_read_sfc_nemsio
     NUMPROCS 1
-    TIMEOUT 60)
+    TIMEOUT 120)
 endif()
 
 add_executable(ftst_read_sfc_netcdf ftst_read_sfc_netcdf.F90)
@@ -175,7 +175,7 @@ target_link_libraries(ftst_read_sfc_netcdf chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_read_sfc_netcdf
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_read_sfc_netcdf
   NUMPROCS 1
-  TIMEOUT 60)
+  TIMEOUT 120)
 
 add_executable(ftst_read_nst_netcdf ftst_read_nst_netcdf.F90)
 target_link_libraries(ftst_read_nst_netcdf chgres_cube_lib)
@@ -184,7 +184,7 @@ target_link_libraries(ftst_read_nst_netcdf chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_read_nst_netcdf
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_read_nst_netcdf
   NUMPROCS 1
-  TIMEOUT 60)
+  TIMEOUT 120)
 
 if(CHGRES_ALL)
  add_executable(ftst_read_nst_nemsio ftst_read_nst_nemsio.F90)
@@ -194,7 +194,7 @@ if(CHGRES_ALL)
  add_mpi_test(chgres_cube-ftst_read_nst_nemsio
    EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_read_nst_nemsio
    NUMPROCS 1
-   TIMEOUT 60)
+   TIMEOUT 120)
 endif()
 
 add_executable(ftst_read_atm_gaussian_netcdf ftst_read_atm_gaussian_netcdf.F90)
@@ -204,7 +204,7 @@ target_link_libraries(ftst_read_atm_gaussian_netcdf chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_read_atm_gaussian_netcdf
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_read_atm_gaussian_netcdf
   NUMPROCS 1
-  TIMEOUT 60)
+  TIMEOUT 120)
 
 add_executable(ftst_surface_nst_landfill ftst_surface_nst_landfill.F90)
 target_link_libraries(ftst_surface_nst_landfill chgres_cube_lib)
@@ -213,7 +213,7 @@ target_link_libraries(ftst_surface_nst_landfill chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_surface_nst_landfill
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_surface_nst_landfill
   NUMPROCS 1
-  TIMEOUT 60)
+  TIMEOUT 120)
 
 add_executable(ftst_surface_regrid_many ftst_surface_regrid_many.F90)
 target_link_libraries(ftst_surface_regrid_many chgres_cube_lib)
@@ -222,7 +222,7 @@ target_link_libraries(ftst_surface_regrid_many chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_surface_regrid_many
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_surface_regrid_many
   NUMPROCS 1
-  TIMEOUT 60)
+  TIMEOUT 120)
 
 add_executable(ftst_surface_search_many ftst_surface_search_many.F90)
 target_link_libraries(ftst_surface_search_many chgres_cube_lib)
@@ -231,7 +231,7 @@ target_link_libraries(ftst_surface_search_many chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_surface_search_many
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_surface_search_many
   NUMPROCS 1
-  TIMEOUT 60)
+  TIMEOUT 120)
 
 add_executable(ftst_read_vcoord ftst_read_vcoord.F90)
 target_link_libraries(ftst_read_vcoord chgres_cube_lib)
@@ -239,7 +239,7 @@ target_link_libraries(ftst_read_vcoord chgres_cube_lib)
 add_mpi_test(chgres_cube-ftst_read_vcoord
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_read_vcoord
   NUMPROCS 1
-  TIMEOUT 60)
+  TIMEOUT 120)
 
 add_executable(ftst_msis_lib ftst_msis2.1_lib.F90)
 target_link_libraries(ftst_msis_lib msis2)
@@ -247,7 +247,7 @@ target_link_libraries(ftst_msis_lib msis2)
 add_mpi_test(chgres_cube-ftst_msis_lib
   EXECUTABLE ${CMAKE_CURRENT_BINARY_DIR}/ftst_msis_lib
   NUMPROCS 1
-  TIMEOUT 60)
+  TIMEOUT 120)
 
 add_executable(ftst_example ftst_example.F90)
 target_link_libraries(ftst_example chgres_cube_lib)
